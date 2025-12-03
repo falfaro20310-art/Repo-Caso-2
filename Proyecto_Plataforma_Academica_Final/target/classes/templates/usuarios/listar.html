@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 980px; margin: 0 auto;">
+
+    <h2 style="margin-bottom: 25px; font-weight: 600;">Lista de Usuarios</h2>
+
+    <div style="text-align: right; margin-bottom: 15px;">
+        <a th:href="@{/usuarios/nuevo}"
+           style="
+               background: #3b82f6;
+               color: white;
+               padding: 10px 16px;
+               border-radius: 8px;
+               text-decoration: none;
+               font-weight: 600;
+           ">
+            + Nuevo Usuario
+        </a>
+    </div>
+
+    <table style="
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        ">
+
+        <thead style="background: #f1f5f9;">
+            <tr>
+                <th style="padding: 12px; text-align: left;">ID</th>
+                <th style="padding: 12px; text-align: left;">Nombre</th>
+                <th style="padding: 12px; text-align: left;">Correo</th>
+                <th style="padding: 12px; text-align: left;">Rol</th>
+                <th style="padding: 12px; text-align: left;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="u : ${usuarios}"
+                style="border-bottom: 1px solid #e2e8f0;">
+
+                <td style="padding: 10px;" th:text="${u.id}">1</td>
+                <td style="padding: 10px;" th:text="${u.nombre}">Nombre</td>
+                <td style="padding: 10px;" th:text="${u.correo}">correo</td>
+                <td style="padding: 10px;" th:text="${u.rol.nombre}">ROL</td>
+
+                <td style="padding: 10px;">
+
+                    <!-- Detalle -->
+                    <a th:href="@{|/usuarios/detalle/${u.id}|}"
+                       style="margin-right: 10px; color: #2563eb; font-weight: 600;">
+                        Detalle
+                    </a>
+
+                    <!-- Editar -->
+                    <a th:href="@{|/usuarios/editar/${u.id}|}"
+                       style="margin-right: 10px; color: #16a34a; font-weight: 600;">
+                        Editar
+                    </a>
+
+                    <!-- Eliminar -->
+                    <a th:href="@{|/usuarios/eliminar/${u.id}|}"
+                       style="color: #dc2626; font-weight: 600;"
+                       onclick="return confirm('¿Eliminar este usuario?');">
+                        Eliminar
+                    </a>
+
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+</html>
+

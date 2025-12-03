@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 550px; margin: 0 auto;">
+
+    <h2 style="margin-bottom: 25px; font-weight: 600;"
+        th:text="${rol.id} == null ? 'Nuevo Rol' : 'Editar Rol'">
+        Nuevo Rol
+    </h2>
+
+    <form th:action="@{/roles/guardar}" th:object="${rol}" method="post"
+          style="display: flex; flex-direction: column; gap: 18px;">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <div>
+            <label style="display:block; margin-bottom: 6px; font-weight: 500;">Nombre del rol:</label>
+            <input th:field="*{nombre}"
+                   required
+                   placeholder="Ej: ADMIN"
+                   style="
+                       width: 100%;
+                       padding: 12px;
+                       border: 1px solid #ccc;
+                       border-radius: 8px;
+                   ">
+        </div>
+
+        <button type="submit"
+                style="
+                    padding: 12px;
+                    background: #2563eb;
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-weight: 500;
+                ">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+
+</html>
+

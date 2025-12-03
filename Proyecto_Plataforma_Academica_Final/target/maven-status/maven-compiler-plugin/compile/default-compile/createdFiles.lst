@@ -1,0 +1,16 @@
+com\tunombre\plataforma\DataInitializer.class
+com\tunombre\plataforma\controllers\RolController.class
+com\tunombre\plataforma\service\impl\UsuarioServiceImpl.class
+com\tunombre\plataforma\PlataformaAcademicaApplication.class
+com\tunombre\plataforma\service\impl\RolServiceImpl.class
+com\tunombre\plataforma\repository\UsuarioRepository.class
+com\tunombre\plataforma\config\SecurityConfig.class
+com\tunombre\plataforma\domain\Rol.class
+com\tunombre\plataforma\repository\RolRepository.class
+com\tunombre\plataforma\service\UsuarioService.class
+com\tunombre\plataforma\controllers\AuthController.class
+com\tunombre\plataforma\service\RolService.class
+com\tunombre\plataforma\controllers\UsuarioController.class
+com\tunombre\plataforma\domain\Usuario.class
+com\tunombre\plataforma\controllers\ConsultasController.class
+com\tunombre\plataforma\security\UserDetailsServiceImpl.class

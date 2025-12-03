@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 650px; margin: 0 auto;">
+
+    <h2 th:text="${usuario.id} == null ? 'Nuevo Usuario' : 'Editar Usuario'"
+        style="margin-bottom: 25px; font-weight: 600;">
+    </h2>
+
+    <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post"
+          style="
+              background: #ffffff;
+              padding: 25px;
+              border-radius: 14px;
+              border: 1px solid #e2e8f0;
+              box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+          ">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Nombre -->
+        <label style="font-weight: 600;">Nombre</label>
+        <input th:field="*{nombre}" placeholder="Nombre completo"
+               style="
+                   width: 100%;
+                   padding: 10px;
+                   margin-bottom: 15px;
+                   border: 1px solid #cbd5e1;
+                   border-radius: 8px;
+               "/>
+
+        <!-- Correo -->
+        <label style="font-weight: 600;">Correo</label>
+        <input th:field="*{correo}" type="email" placeholder="correo@ejemplo.com"
+               style="
+                   width: 100%;
+                   padding: 10px;
+                   margin-bottom: 15px;
+                   border: 1px solid #cbd5e1;
+                   border-radius: 8px;
+               "/>
+
+        <!-- Password -->
+        <label style="font-weight: 600;">Contraseña</label>
+        <input th:field="*{password}" type="password" placeholder="********"
+               style="
+                   width: 100%;
+                   padding: 10px;
+                   margin-bottom: 15px;
+                   border: 1px solid #cbd5e1;
+                   border-radius: 8px;
+               "/>
+
+        <!-- Activo -->
+        <label style="font-weight: 600;">Activo</label><br>
+        <input type="checkbox" th:field="*{activo}"
+               style="transform: scale(1.3); margin: 10px 0 20px 0;" />
+        <br/>
+
+        <!-- Rol -->
+        <label style="font-weight: 600;">Rol</label>
+        <select th:field="*{rol}"
+                style="
+                    width: 100%;
+                    padding: 10px;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 8px;
+                    margin-bottom: 20px;
+                ">
+            <option th:each="r : ${roles}"
+                    th:value="${r}"
+                    th:text="${r.nombre}">
+            </option>
+        </select>
+
+        <!-- Botón submit -->
+        <button type="submit"
+                style="
+                    width: 100%;
+                    background: #3b82f6;
+                    color: white;
+                    padding: 12px;
+                    border-radius: 8px;
+                    border: none;
+                    font-weight: 600;
+                    cursor: pointer;
+                    margin-top: 10px;
+                ">
+            Guardar
+        </button>
+
+    </form>
+
+</div>
+</html>
+

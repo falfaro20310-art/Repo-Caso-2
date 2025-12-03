@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 850px; margin: 0 auto;">
+
+    <h2 style="margin-bottom: 25px; font-weight: 600;">Consultas Avanzadas</h2>
+
+    <!-- Sección -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 15px;">Usuarios por Rol</h3>
+
+        <form th:action="@{/consultas/por-rol}" method="get"
+              style="display: flex; gap: 12px; align-items: center;">
+            <select name="rolId" required
+                    style="padding: 10px; border-radius: 8px; border: 1px solid #94a3b8;">
+                <option th:each="rol : ${roles}"
+                        th:value="${rol.id}"
+                        th:text="${rol.nombre}">
+                </option>
+            </select>
+
+            <button type="submit"
+                    style="padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px;">
+                Buscar
+            </button>
+        </form>
+    </div>
+
+
+    <!-- Sección -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 15px;">Usuarios por Rango de Fechas</h3>
+
+        <form th:action="@{/consultas/por-fechas}" method="get"
+              style="display: flex; gap: 12px; flex-wrap: wrap;">
+
+            <div>
+                <label style="font-weight: 500;">Inicio:</label><br>
+                <input type="date" name="inicio" required
+                       style="padding: 10px; border-radius: 8px; border: 1px solid #94a3b8;">
+            </div>
+
+            <div>
+                <label style="font-weight: 500;">Fin:</label><br>
+                <input type="date" name="fin" required
+                       style="padding: 10px; border-radius: 8px; border: 1px solid #94a3b8;">
+            </div>
+
+            <button type="submit"
+                    style="padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; height: 45px; margin-top: 22px;">
+                Buscar
+            </button>
+
+        </form>
+    </div>
+
+
+    <!-- Sección -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 15px;">Buscar por coincidencia parcial</h3>
+
+        <form th:action="@{/consultas/por-coincidencia}" method="get"
+              style="display: flex; gap: 12px;">
+
+            <input type="text" name="texto"
+                   placeholder="Ej: 'mar' buscará María / Marco"
+                   required
+                   style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #94a3b8;">
+
+            <button type="submit"
+                    style="padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px;">
+                Buscar
+            </button>
+
+        </form>
+    </div>
+
+
+    <!-- Sección -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 15px;">Conteo de usuarios</h3>
+
+        <a th:href="@{/consultas/conteo}"
+           style="padding: 10px 16px; background: #0f766e; color: white; border-radius: 8px; text-decoration: none;">
+            Ver Conteo
+        </a>
+    </div>
+
+
+    <!-- Sección -->
+    <div style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <h3 style="margin-bottom: 15px;">Usuarios ordenados por fecha de creación</h3>
+
+        <a th:href="@{/consultas/ordenados}"
+           style="padding: 10px 16px; background: #7c3aed; color: white; border-radius: 8px; text-decoration: none;">
+            Ver Lista Ordenada
+        </a>
+    </div>
+
+</div>
+
+</html>
+

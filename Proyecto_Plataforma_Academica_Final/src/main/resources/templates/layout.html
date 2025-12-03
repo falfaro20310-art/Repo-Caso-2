@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Plataforma Académica</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" 
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+
+    <!-- Estilos -->
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* ======== NAVBAR ======== */
+        .navbar {
+            background: #1e3a8a; /* Azul elegante */
+            color: #fff;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar .title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .navbar .menu a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .navbar .menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* ======== CONTENIDO ======== */
+        .content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="title">Plataforma Académica</div>
+
+        <div class="menu">
+            <a th:href="@{/usuarios}">Usuarios</a>
+            <a th:href="@{/roles}">Roles</a>
+            <a th:href="@{/reportes}">Reportes</a>
+            <a th:href="@{/consultas}">Consultas</a>
+            <a th:href="@{/perfil}">Mi perfil</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DINÁMICO -->
+    <div class="content">
+        <div th:insert="~{::body}"></div>
+    </div>
+
+</body>
+</html>
+

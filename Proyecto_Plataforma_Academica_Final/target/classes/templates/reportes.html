@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 750px; margin: 0 auto;">
+
+    <h2 style="margin-bottom: 20px; font-weight: 600;">Reportes</h2>
+
+    <div style="
+        background: #eef2ff;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #c7d2fe;
+        line-height: 1.7;
+    ">
+        <p style="font-size: 17px; margin-bottom: 10px;">
+            Esta sección está disponible exclusivamente para usuarios con el rol <strong>PROFESOR</strong>.
+        </p>
+
+        <p style="font-size: 16px; margin-bottom: 20px;">
+            Aquí podrás generar reportes académicos, revisar información de estudiantes, 
+            analizar desempeño y exportar datos según tus necesidades.
+        </p>
+
+        <button style="
+            padding: 12px 18px;
+            background: #4338ca;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        ">
+            Generar reporte
+        </button>
+    </div>
+
+</div>
+
+</html>
+

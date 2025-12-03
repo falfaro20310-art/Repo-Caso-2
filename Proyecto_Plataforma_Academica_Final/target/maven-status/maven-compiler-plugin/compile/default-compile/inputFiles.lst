@@ -1,0 +1,16 @@
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\config\SecurityConfig.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\controllers\AuthController.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\controllers\ConsultasController.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\controllers\RolController.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\controllers\UsuarioController.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\DataInitializer.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\domain\Rol.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\domain\Usuario.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\PlataformaAcademicaApplication.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\repository\RolRepository.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\repository\UsuarioRepository.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\security\UserDetailsServiceImpl.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\service\impl\RolServiceImpl.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\service\impl\UsuarioServiceImpl.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\service\RolService.java
+C:\Proyecto_Plataforma_Academica_Final\src\main\java\com\tunombre\plataforma\service\UsuarioService.java

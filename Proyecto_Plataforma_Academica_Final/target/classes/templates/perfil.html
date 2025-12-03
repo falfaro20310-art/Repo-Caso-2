@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: body(content=~{::content})}">
+
+<div th:fragment="content" style="max-width: 700px; margin: 0 auto;">
+
+    <h2 style="margin-bottom: 20px; font-weight: 600;">Mi Perfil</h2>
+
+    <div style="
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        line-height: 1.7;
+    ">
+        <p style="font-size: 17px; margin-bottom: 10px;">
+            Esta página es accesible solo por usuarios con rol <strong>ESTUDIANTE</strong>.
+        </p>
+
+        <p style="font-size: 16px;">
+            Aquí podrás ver tu información personal, tu estado académico
+            y los accesos asignados dentro del sistema.
+        </p>
+    </div>
+
+</div>
+
+</html>
+
